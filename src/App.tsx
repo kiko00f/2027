@@ -162,7 +162,7 @@ function App() {
           <span><b>FÁTIMA</b><small>NEW YEAR · {greeting.year}</small></span>
         </a>
         {phase !== 'arrival' && <button className={`music-control${audio.state === 'on' ? ' music-playing' : ''}`} type="button" onClick={audio.toggle} aria-pressed={audio.state === 'on'} aria-label={musicLabel} title={musicLabel}>
-          <span className="music-icon" aria-hidden="true"><i /><i /><i /></span><span className="music-label">{audio.state === 'on' ? 'الموسيقى شغّالة' : audio.state === 'unavailable' ? 'الصوت غير متاح' : 'موسيقى هادئة'}</span>
+          <span className="music-icon" aria-hidden="true"><i /><i /><i /></span><span className="music-label">{audio.state === 'on' ? 'الموسيقى شغالة' : audio.state === 'unavailable' ? 'الصوت غير متاح' : 'موسيقى هادئة'}</span>
         </button>}
       </header>
 
@@ -187,14 +187,12 @@ function App() {
           </section>
         ) : isFinale ? (
           <section className="finale scene-enter" key="finale">
-            <div className="finale-kicker"><span>✧</span> آخر صفحة من الرسالة <span>✧</span></div>
             <h2 className="final-message">{greeting.finalMessage}</h2>
             <div className="final-art-wrap"><span className="final-halo"/><Suspense fallback={null}><BouquetArtwork /></Suspense></div>
             <p className="final-english" dir="ltr">{greeting.finaleEnglish} <em>{greeting.year}</em></p>
             <p className="final-name">{greeting.recipient}<span>🎀</span></p>
             <div className="final-controls">
               <button className="primary-button replay-button" type="button" onClick={replay} disabled={busy}>{greeting.replayButton}<span className="button-arrow" aria-hidden="true">↻</span></button>
-              <button className="quiet-music-button" type="button" onClick={audio.toggle} aria-pressed={audio.state === 'on'}>{audio.state === 'on' ? '♪ أوقفي الموسيقى' : '♫ شغّلي الموسيقى'}</button>
             </div>
           </section>
         ) : currentScene ? (
@@ -207,7 +205,7 @@ function App() {
             {currentScene.motif === 'pause' && <SceneArtwork scene={currentScene} />}
             <div className="letter-paper">
               <span className="paper-top-rule" />
-              <div className="paper-eyebrow"><span>✧</span>{currentScene.ornament}<span>✧</span></div>
+              {currentScene.ornament && <div className="paper-eyebrow"><span>✧</span>{currentScene.ornament}<span>✧</span></div>}
               <h2>{currentScene.title}</h2>
               <div className="letter-copy">
                 {(currentScene.id === 'pause' ? currentScene.paragraphs.slice(0, sceneReveal) : currentScene.id === 'smile' && sceneReveal === 0 ? currentScene.paragraphs.slice(0, 1) : currentScene.paragraphs).map((paragraph, index) => (

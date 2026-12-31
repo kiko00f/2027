@@ -4,7 +4,7 @@ export interface GreetingScene {
   paragraphs: string[]
   highlights?: string[]
   motif: 'letter' | 'roses' | 'doctor' | 'path' | 'smile' | 'pause'
-  ornament: string
+  ornament?: string
 }
 
 interface GreetingConfig {
@@ -38,7 +38,6 @@ export const greeting: GreetingConfig = {
         'ويه آخر لحظات هذي السنة، حبّينا نتركلج كلمات تشبه الأثر الجميل اللي تتركينه بأيامنه.',
       ],
       motif: 'letter',
-      ornament: 'وردة صغيرة لكل بداية',
     },
     {
       id: 'wishes',
@@ -48,27 +47,24 @@ export const greeting: GreetingConfig = {
       ],
       highlights: ['مليانة فرح', 'راحة بال', 'تحقيق أمنيات'],
       motif: 'roses',
-      ornament: 'سنة تشبه الأشياء الحلوة اللي تستاهليها',
     },
     {
       id: 'doctor',
       title: 'حلمج يكبر سنة',
       paragraphs: [
-        'سنة تنختم بيها كل الأحزان، وسنة نشوفج بيها دكتورة مجتهدة، مستمرة بحلمج إلى أن تتخرجين. 🩺🌸',
+        'نتمنالج سنة تنختم بيها كل الأحزان، وسنة نشوفج بيها دكتورة مجتهدة، مستمرة بحلمج إلى أن تتخرجين. 🩺🌸',
       ],
       highlights: ['كل الأحزان', 'دكتورة مجتهدة'],
       motif: 'doctor',
-      ornament: 'نؤمن بحلمج، خطوة بخطوة',
     },
     {
       id: 'future',
       title: 'وين ما تخطين',
       paragraphs: [
-        'ونتمنالج الخير بكل خطوة تخطينها، وتنفتح الج أبواب الخير وين ما تروحين، مو بس بهذي السنة، لا... بكل السنين.',
+        'نتمنالج الخير بكل خطوة تخطينها، وتنفتح الج أبواب الخير وين ما تروحين، مو بس بهذي السنة، لا... بكل السنين.',
       ],
       highlights: ['أبواب الخير'],
       motif: 'path',
-      ornament: 'طريقج يزهر بالخير',
     },
     {
       id: 'smile',
@@ -79,7 +75,6 @@ export const greeting: GreetingConfig = {
       ],
       highlights: ['ضحكتج'],
       motif: 'smile',
-      ornament: 'أمنية صغيرة، من القلب',
     },
     {
       id: 'pause',
@@ -90,7 +85,6 @@ export const greeting: GreetingConfig = {
       ],
       highlights: ['معنى أجمل', 'أثر ما ينسى'],
       motif: 'pause',
-      ornament: 'كلمات تستاهل لحظة هدوء',
     },
   ],
   finalMessage: 'كل عام وأنتِ بخير، يل انتي الخير بنفسه بكل لحظة. 🌷',
