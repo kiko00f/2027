@@ -50,7 +50,7 @@ export const greeting: GreetingConfig = {
     },
     {
       id: 'doctor',
-      title: 'حلمج يكبر سنة',
+      title: 'حلمج يكبر كل سنة',
       paragraphs: [
         'نتمنالج سنة تنختم بيها كل الأحزان، وسنة نشوفج بيها دكتورة مجتهدة، مستمرة بحلمج إلى أن تتخرجين. 🩺🌸',
       ],
@@ -87,7 +87,7 @@ export const greeting: GreetingConfig = {
       motif: 'pause',
     },
   ],
-  finalMessage: 'كل عام وأنتِ بخير، يل انتي الخير بنفسه بكل لحظة. 🌷',
+  finalMessage: 'كل عام وأنتي بخير، يل انتي الخير بنفسه بكل لحظة. 🌷',
   finaleEnglish: 'Happy New Year',
   replayButton: 'أعيدي المعايدة ♡',
   musicOn: 'أوقفي الموسيقى',
