@@ -41,8 +41,10 @@ export const EnvelopeArt = memo(function EnvelopeArt({ open = false }: { open?: 
 
 export const PetalField = memo(function PetalField() {
   const petals = [
-    [7, 12, 0, 2], [16, 62, 1, 1], [24, 26, 3, 2], [31, 82, 0, 1],
-    [42, 14, 2, 1], [54, 90, 4, 2], [68, 9, 1, 1], [78, 70, 3, 2], [91, 31, 0, 1],
+    [5, -14, 0, 3, -22, 19], [16, 20, 5, 5, 17, 23], [26, -27, 9, 2, -13, 21],
+    [35, 41, 3, 4, 20, 25], [45, -9, 7, 3, -18, 18], [56, 15, 1, 5, 14, 22],
+    [68, -21, 11, 2, -16, 24], [78, 37, 4, 4, 19, 20], [89, -6, 8, 3, -21, 25],
+    [96, 52, 2, 5, 15, 21], [8, 67, 10, 2, -14, 23], [61, 76, 6, 4, 18, 22],
   ]
-  return <div className="petal-field" aria-hidden="true">{petals.map(([left, top, delay, size], index) => <span key={index} style={{ '--left': `${left}%`, '--top': `${top}%`, '--delay': `${delay * -1.1}s`, '--size': `${size}px` } as CSSProperties} />)}</div>
+  return <div className="petal-field" aria-hidden="true">{petals.map(([left, top, delay, size, sway, duration], index) => <span key={index} style={{ '--left': `${left}%`, '--top': `${top}%`, '--delay': `${delay * -1.1}s`, '--size': `${size}px`, '--sway': `${sway}px`, '--duration': `${duration}s` } as CSSProperties} />)}</div>
 })

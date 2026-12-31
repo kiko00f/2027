@@ -341,8 +341,8 @@ html[data-motion-tier="lite"] .gift-orbit { animation: none; }
   .scene-pause .letter-paper { margin-top: 16px; padding-top: 38px; padding-bottom: 47px; }
   .scene-pause .letter-paper h2 { font-size: clamp(34px, 9vw, 43px); }
   .scene-pause .letter-copy { margin-top: 14px; }
-  .doctor-visual { top: -12px; left: -15px; width: 184px; opacity: .91; transform: none; }
-  .scene-doctor .letter-paper { width: 100%; margin: 43px 0 0; padding: 39px 22px 44px; }
+  .doctor-visual { top: clamp(38px, 7vh, 58px); left: 50%; width: 164px; opacity: .91; transform: translateX(-50%); }
+  .scene-doctor .letter-paper { width: 100%; margin: clamp(160px, 22vh, 185px) 0 0; padding: 39px 22px 44px; }
   .scene-doctor .letter-paper h2 { font-size: 33px; }
   .scene-doctor .letter-paragraph { font-size: clamp(17px, 4.7vw, 20px); }
   .scene-doctor .scene-footer { width: 100%; margin: 0; }
@@ -385,7 +385,14 @@ html[data-motion-tier="lite"] .gift-orbit { animation: none; }
   .final-art-wrap { height: 210px; }
 }
 
+.petal-field span { width: calc(9px + var(--size)); height: calc(16px + var(--size)); border-color: rgb(198 113 144 / .45); border-radius: 88% 5% 88% 5%; background: linear-gradient(135deg, rgb(255 235 241 / .9), rgb(202 112 145 / .56)); box-shadow: 0 2px 5px rgb(135 73 96 / .08); opacity: .48; animation: petal-fall var(--duration) var(--delay) linear infinite; }
+html[data-motion-tier="lite"] .petal-field { display: block; opacity: .52; }
+html[data-motion-tier="lite"] .petal-field span { animation: none; }
+
+@keyframes petal-fall { 0% { opacity: 0; transform: translate3d(0, -12vh, 0) rotate(-35deg); } 12% { opacity: .58; } 46% { transform: translate3d(var(--sway), 46vh, 0) rotate(155deg); } 82% { opacity: .42; } 100% { opacity: 0; transform: translate3d(var(--sway), 112vh, 0) rotate(340deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .petal-field, .gift-orbit { display: none; }
+  html[data-motion-tier="lite"] .petal-field { display: none; }
 }
